@@ -1,0 +1,897 @@
+ <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Linear Equations & Linear Functions — Learn</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111b33;
+      --card2:#0f1730;
+      --text:#e8eefc;
+      --muted:#a9b4d0;
+      --accent:#6ea8ff;
+      --accent2:#7cf2c3;
+      --danger:#ff6b6b;
+      --warn:#ffd56b;
+      --border:rgba(255,255,255,.12);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:16px;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background: radial-gradient(1200px 700px at 10% 0%, rgba(110,168,255,.25), transparent 60%),
+                  radial-gradient(1000px 650px at 90% 10%, rgba(124,242,195,.16), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+    header{
+      padding: 26px 18px 12px;
+      border-bottom:1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), transparent);
+      position: sticky;
+      top:0;
+      z-index:10;
+      backdrop-filter: blur(10px);
+    }
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .topbar{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .title{
+      display:flex; gap:12px; align-items:center;
+    }
+    .logo{
+      width:44px; height:44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(110,168,255,.95), rgba(124,242,195,.85));
+      box-shadow: 0 10px 25px rgba(110,168,255,.25);
+      display:grid; place-items:center;
+      font-weight:900;
+      color:#071022;
+    }
+    h1{
+      margin:0;
+      font-size: 20px;
+      letter-spacing:.2px;
+    }
+    .subtitle{
+      margin-top:4px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    nav{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .pill{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius: 999px;
+      text-decoration:none;
+      font-size: 13px;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+    .pill:hover{
+      transform: translateY(-1px);
+      border-color: rgba(110,168,255,.45);
+      background: rgba(110,168,255,.10);
+    }
+    .pill .dot{
+      width:8px; height:8px; border-radius:50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(110,168,255,.15);
+    }
+
+    main{
+      padding: 18px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 14px;
+      align-items:start;
+    }
+    @media (max-width: 980px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .card h2{
+      margin: 0 0 10px;
+      font-size: 16px;
+      letter-spacing:.2px;
+    }
+    .card p, .card li{
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    .section-title{
+      display:flex;
+      align-items:baseline;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom: 10px;
+    }
+    .badge{
+      font-size:12px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(124,242,195,.35);
+      background: rgba(124,242,195,.10);
+      color: #bfffe7;
+    }
+
+    .two-col{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 720px){
+      .two-col{ grid-template-columns: 1fr; }
+    }
+
+    .codebox{
+      background: rgba(0,0,0,.22);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 12px;
+      padding: 12px;
+      overflow:auto;
+      margin-top:10px;
+    }
+    .codebox pre{
+      margin:0;
+      font-size:13px;
+      color:#d7e3ff;
+      white-space:pre-wrap;
+    }
+
+    .controls{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top:10px;
+    }
+    @media (max-width: 720px){
+      .controls{ grid-template-columns: 1fr; }
+    }
+    label{
+      display:block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom:6px;
+    }
+    input[type="number"], input[type="text"], select{
+      width:100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      outline:none;
+    }
+    input[type="number"]:focus, input[type="text"]:focus, select:focus{
+      border-color: rgba(110,168,255,.6);
+      box-shadow: 0 0 0 4px rgba(110,168,255,.18);
+    }
+    .btnrow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+    button{
+      appearance:none;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor:pointer;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+      font-weight: 650;
+      letter-spacing:.1px;
+      font-size: 14px;
+    }
+    button:hover{
+      transform: translateY(-1px);
+      border-color: rgba(110,168,255,.55);
+      background: rgba(110,168,255,.10);
+    }
+    button.primary{
+      border-color: rgba(110,168,255,.65);
+      background: linear-gradient(180deg, rgba(110,168,255,.26), rgba(110,168,255,.12));
+    }
+
+    .result{
+      margin-top:12px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    .result strong{ color: var(--text); }
+    .ok{ border-color: rgba(124,242,195,.35); background: rgba(124,242,195,.10); }
+    .bad{ border-color: rgba(255,107,107,.35); background: rgba(255,107,107,.10); }
+
+    .graphWrap{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    canvas{
+      width:100%;
+      height: 360px;
+      background: rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 14px;
+    }
+    .legend{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      color: var(--muted);
+      font-size:13px;
+    }
+    .swatch{
+      display:flex; align-items:center; gap:8px;
+    }
+    .chip{
+      width:12px; height:12px; border-radius:3px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(110,168,255,.14);
+    }
+    .chip2{
+      background: var(--accent2);
+      box-shadow: 0 0 0 4px rgba(124,242,195,.14);
+    }
+
+    details{
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: rgba(0,0,0,.12);
+      margin-top: 10px;
+    }
+    summary{
+      cursor:pointer;
+      font-weight: 750;
+      color: var(--text);
+      font-size: 14px;
+    }
+    details p{ margin: 8px 0 0; }
+
+    footer{
+      padding: 26px 18px 40px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align:center;
+    }
+    .smallnote{
+      color: rgba(169,180,208,.9);
+      font-size: 12.5px;
+      margin-top:8px;
+      line-height:1.45;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="title">
+        <div class="logo">m</div>
+        <div>
+          <h1>Linear Equations & Linear Functions</h1>
+          <div class="subtitle">Interactive lessons • graphing • slope & intercept • practice</div>
+        </div>
+      </div>
+      <nav aria-label="Page sections">
+        <a class="pill" href="#equations"><span class="dot"></span> Linear Equations</a>
+        <a class="pill" href="#functions"><span class="dot"></span> Linear Functions</a>
+        <a class="pill" href="#try"><span class="dot"></span> Try It</a>
+        <a class="pill" href="#practice"><span class="dot"></span> Practice</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <!-- Left: Teaching -->
+    <section class="card" id="equations">
+      <div class="section-title">
+        <h2>1) Linear Equations (solve for the unknown)</h2>
+        <div class="badge">Goal: find x that makes the equation true</div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <p>
+            A <strong>linear equation</strong> has variables raised only to the first power.
+            A common form is:
+          </p>
+          <div class="codebox" role="note" aria-label="Linear equation form">
+            <pre>ax + b = c</pre>
+          </div>
+          <p>
+            To solve, you use inverse operations to isolate the variable (get <strong>x</strong> by itself).
+          </p>
+
+          <details>
+            <summary>Example: Solve \(2x + 5 = 13\)</summary>
+            <p>
+              Subtract 5 from both sides: \(2x = 8\).<br/>
+              Divide by 2: \(x = 4\).<br/>
+              Check: \(2(4) + 5 = 13\) ✓
+            </p>
+          </details>
+        </div>
+
+        <div>
+          <p>
+            Many linear equations can be rewritten into a standard form:
+          </p>
+          <div class="codebox" role="note" aria-label="Standard form">
+            <pre>Ax + B = 0  (then solve)</pre>
+          </div>
+
+          <details>
+            <summary>Quick reminders</summary>
+            <p>
+              • Whatever you do to one side, do to the other side.<br/>
+              • Combine like terms first if needed.<br/>
+              • If the equation has fractions, clear denominators carefully.
+            </p>
+          </details>
+        </div>
+      </div>
+
+      <div class="result" style="margin-top:14px;">
+        <strong>Key idea:</strong> Solving a linear equation finds values that satisfy the equation.
+        It’s about <strong>truth</strong> of the statement, not necessarily graphing (though we can graph solutions too).
+      </div>
+    </section>
+
+    <!-- Right: Function overview -->
+    <aside class="card" id="functions">
+      <h2>2) Linear Functions (y as a function of x)</h2>
+      <p>
+        A <strong>linear function</strong> describes how an output \(y\) changes with input \(x\).
+        The most common form is:
+      </p>
+      <div class="codebox">
+        <pre>y = mx + b</pre>
+      </div>
+
+      <ul>
+        <li><strong>m</strong> is the <strong>slope</strong> (rate of change).</li>
+        <li><strong>b</strong> is the <strong>y-intercept</strong> (the value of y when \(x=0\)).</li>
+      </ul>
+
+      <details>
+        <summary>Slope meaning</summary>
+        <p>
+          If \(m\) is positive, the graph rises left-to-right.
+          If \(m\) is negative, the graph falls left-to-right.
+          If \(m=0\), the graph is a horizontal line.
+        </p>
+      </details>
+
+      <details>
+        <summary>Intercept meaning</summary>
+        <p>
+          The y-intercept is where the line crosses the y-axis.
+          The x-intercept is where \(y=0\).
+        </p>
+      </details>
+
+      <div class="smallnote">
+        Tip: A line is completely determined by <strong>two points</strong> (or by slope + one point).
+      </div>
+    </aside>
+
+    <!-- Full width section -->
+    <section class="card" id="try" style="grid-column: 1 / -1;">
+      <div class="section-title">
+        <h2>Try It: Build a line & graph it</h2>
+        <div class="badge">Interactive slope-intercept explorer</div>
+      </div>
+
+      <div class="graphWrap">
+        <canvas id="graph" width="900" height="520" aria-label="Coordinate plane graph"></canvas>
+        <div class="legend">
+          <div class="swatch"><span class="chip"></span> Linear function line</div>
+          <div class="swatch"><span class="chip2"></span> Highlighted points</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div>
+          <label for="mInput">Slope (m)</label>
+          <input id="mInput" type="number" step="0.1" value="2" />
+        </div>
+        <div>
+          <label for="bInput">Y-intercept (b)</label>
+          <input id="bInput" type="number" step="0.1" value="1" />
+        </div>
+        <div>
+          <label for="x1Input">Point #1 x (for extra check)</label>
+          <input id="x1Input" type="number" step="1" value="0" />
+        </div>
+        <div>
+          <label for="x2Input">Point #2 x (for extra check)</label>
+          <input id="x2Input" type="number" step="1" value="3" />
+        </div>
+      </div>
+
+      <div class="btnrow">
+        <button class="primary" id="updateGraphBtn">Update Graph</button>
+        <button id="preset1Btn">Preset: m=1, b=0</button>
+        <button id="preset2Btn">Preset: m=-2, b=3</button>
+        <button id="preset3Btn">Preset: m=0, b=2</button>
+      </div>
+
+      <div class="result" id="graphResult" role="status" aria-live="polite">
+        <strong>Current function:</strong> y = mx + b
+      </div>
+    </section>
+
+    <section class="card" id="practice" style="grid-column: 1 / -1;">
+      <div class="section-title">
+        <h2>3) Practice (with instant feedback)</h2>
+        <div class="badge">Solve & apply</div>
+      </div>
+
+      <div class="two-col">
+        <div class="card" style="background: rgba(0,0,0,.12); box-shadow:none;">
+          <h2 style="margin-top:0;">A) Solve a linear equation</h2>
+          <p>
+            Solve: <strong>2x + 5 = 13</strong>
+          </p>
+          <div class="controls" style="grid-template-columns: 1fr;">
+            <div>
+              <label for="eqInput">Enter x</label>
+              <input id="eqInput" type="number" step="0.1" />
+            </div>
+          </div>
+          <div class="btnrow">
+            <button class="primary" id="checkEqBtn">Check Answer</button>
+            <button id="showEqBtn">Show Steps</button>
+          </div>
+          <div class="result" id="eqResult" aria-live="polite"></div>
+          <div class="smallnote" id="eqSteps" style="display:none;"></div>
+        </div>
+
+        <div class="card" style="background: rgba(0,0,0,.12); box-shadow:none;">
+          <h2 style="margin-top:0;">B) Find slope & intercept</h2>
+          <p>
+            For the function <strong>y = -3x + 4</strong>:
+          </p>
+
+          <div class="controls">
+            <div>
+              <label for="slopeInput">Slope (m)</label>
+              <input id="slopeInput" type="number" step="0.1" />
+            </div>
+            <div>
+              <label for="interceptInput">Intercept (b)</label>
+              <input id="interceptInput" type="number" step="0.1" />
+            </div>
+          </div>
+
+          <div class="btnrow">
+            <button class="primary" id="checkFuncBtn">Check Answer</button>
+            <button id="hintFuncBtn">Hint</button>
+          </div>
+
+          <div class="result" id="funcResult" aria-live="polite"></div>
+          <div class="smallnote" id="funcHint" style="display:none;"></div>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-top:14px;">
+        <div class="card" style="background: rgba(0,0,0,.12); box-shadow:none;">
+          <h2 style="margin-top:0;">C) Evaluate a linear function</h2>
+          <p>
+            If <strong>y = 2x - 1</strong>, find <strong>y</strong> when <strong>x = 5</strong>.
+          </p>
+          <div class="controls" style="grid-template-columns: 1fr;">
+            <div>
+              <label for="evalInput">Enter y</label>
+              <input id="evalInput" type="number" step="0.1" />
+            </div>
+          </div>
+          <div class="btnrow">
+            <button class="primary" id="checkEvalBtn">Check Answer</button>
+          </div>
+          <div class="result" id="evalResult" aria-live="polite"></div>
+        </div>
+
+        <div class="card" style="background: rgba(0,0,0,.12); box-shadow:none;">
+          <h2 style="margin-top:0;">D) Write an equation from slope & intercept</h2>
+          <p>
+            Write the linear function with <strong>m = 3</strong> and <strong>b = -2</strong>.
+          </p>
+          <p class="smallnote" style="margin-top:0;">
+            Enter in the form: <strong>y = mx + b</strong> (we’ll ignore spaces).
+          </p>
+          <div class="controls" style="grid-template-columns: 1fr;">
+            <div>
+              <label for="formInput">Equation</label>
+              <input id="formInput" type="text" placeholder="e.g., y=3x-2" />
+            </div>
+          </div>
+          <div class="btnrow">
+            <button class="primary" id="checkFormBtn">Check Answer</button>
+            <button id="resetPracticeBtn">Reset</button>
+          </div>
+          <div class="result" id="formResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap">
+  Built for learning: linear equations (solving) + linear functions (graphing + slope/intercept).
+</footer>
+
+<script>
+  // ----- Graph utilities -----
+  const canvas = document.getElementById('graph');
+  const ctx = canvas.getContext('2d');
+
+  function resizeCanvasToCSS() {
+    // Keep drawing resolution crisp on high-DPI screens
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.round(rect.width * dpr);
+    const h = Math.round(rect.height * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+  }
+
+  function drawAxes({minX=-10, maxX=10, minY=-6, maxY=6, padding=36} = {}) {
+    const w = canvas.width, h = canvas.height;
+
+    const xScale = (w - 2*padding) / (maxX - minX);
+    const yScale = (h - 2*padding) / (maxY - minY);
+
+    const toX = (x) => padding + (x - minX) * xScale;
+    const toY = (y) => h - padding - (y - minY) * yScale;
+
+    // background grid
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle = 'rgba(0,0,0,0.12)';
+    ctx.fillRect(0,0,w,h);
+
+    // grid lines
+    ctx.lineWidth = 1;
+    for (let x = Math.ceil(minX); x <= Math.floor(maxX); x++) {
+      const px = toX(x);
+      ctx.strokeStyle = (x === 0) ? 'rgba(124,242,195,0.35)' : 'rgba(255,255,255,0.08)';
+      ctx.beginPath();
+      ctx.moveTo(px, padding);
+      ctx.lineTo(px, h - padding);
+      ctx.stroke();
+    }
+    for (let y = Math.ceil(minY); y <= Math.floor(maxY); y++) {
+      const py = toY(y);
+      ctx.strokeStyle = (y === 0) ? 'rgba(110,168,255,0.35)' : 'rgba(255,255,255,0.08)';
+      ctx.beginPath();
+      ctx.moveTo(padding, py);
+      ctx.lineTo(w - padding, py);
+      ctx.stroke();
+    }
+
+    // axes
+    ctx.lineWidth = 2;
+    // y-axis (x=0)
+    ctx.strokeStyle = 'rgba(124,242,195,0.75)';
+    ctx.beginPath();
+    ctx.moveTo(toX(0), padding);
+    ctx.lineTo(toX(0), h - padding);
+    ctx.stroke();
+    // x-axis (y=0)
+    ctx.strokeStyle = 'rgba(110,168,255,0.75)';
+    ctx.beginPath();
+    ctx.moveTo(padding, toY(0));
+    ctx.lineTo(w - padding, toY(0));
+    ctx.stroke();
+
+    // labels
+    ctx.fillStyle = 'rgba(233,238,252,0.9)';
+    ctx.font = `${Math.max(12, Math.round(12*(window.devicePixelRatio||1)))}px sans-serif`;
+
+    // x labels
+    for (let x = Math.ceil(minX); x <= Math.floor(maxX); x++) {
+      if (x % 2 !== 0) continue;
+      const px = toX(x);
+      ctx.fillText(String(x), px + 4, h - padding + 18);
+    }
+    // y labels
+    for (let y = Math.ceil(minY); y <= Math.floor(maxY); y++) {
+      if (y % 2 !== 0) continue;
+      const py = toY(y);
+      ctx.fillText(String(y), padding - 28, py - 6);
+    }
+
+    return { toX, toY, xScale, yScale };
+  }
+
+  function drawLine(m, b) {
+    const minX = -10, maxX = 10, minY = -6, maxY = 6, padding = 36;
+    const {toX, toY} = drawAxes({minX, maxX, minY, maxY, padding});
+
+    // Determine y for x-range
+    const xLeft = minX;
+    const xRight = maxX;
+    const yLeft = m * xLeft + b;
+    const yRight = m * xRight + b;
+
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(110,168,255,0.95)';
+    ctx.beginPath();
+    ctx.moveTo(toX(xLeft), toY(yLeft));
+    ctx.lineTo(toX(xRight), toY(yRight));
+    ctx.stroke();
+
+    // highlighted points: (x1, y1), (x2, y2)
+    const x1 = Number(document.getElementById('x1Input').value);
+    const x2 = Number(document.getElementById('x2Input').value);
+    const y1 = m * x1 + b;
+    const y2 = m * x2 + b;
+
+    function drawPoint(x, y, color, label) {
+      const r = 5;
+      const px = toX(x);
+      const py = toY(y);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(px, py, r, 0, Math.PI*2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(233,238,252,0.95)';
+      ctx.font = '12px sans-serif';
+      ctx.fillText(label, px + 8, py - 8);
+    }
+
+    // Only draw points if they are within visible ranges
+    if (x1 >= minX && x1 <= maxX && y1 >= minY && y1 <= maxY) {
+      drawPoint(x1, y1, 'rgba(124,242,195,0.95)', `(${x1}, ${formatNumber(y1)})`);
+    }
+    if (x2 >= minX && x2 <= maxX && y2 >= minY && y2 <= maxY) {
+      drawPoint(x2, y2, 'rgba(124,242,195,0.95)', `(${x2}, ${formatNumber(y2)})`);
+    }
+  }
+
+  function formatNumber(n){
+    // Make it look neat for integers, otherwise show one decimal
+    if (!isFinite(n)) return String(n);
+    const rounded = Math.round(n*10)/10;
+    if (Math.abs(rounded - Math.round(rounded)) < 1e-9) return String(Math.round(rounded));
+    return String(rounded);
+  }
+
+  function updateGraph() {
+    resizeCanvasToCSS();
+    const m = Number(document.getElementById('mInput').value);
+    const b = Number(document.getElementById('bInput').value);
+
+    drawLine(m, b);
+
+    const eq = `y = ${formatNumber(m)}x ${b >= 0 ? '+' : '-'} ${formatNumber(Math.abs(b))}`;
+    const x1 = Number(document.getElementById('x1Input').value);
+    const x2 = Number(document.getElementById('x2Input').value);
+    const y1 = m*x1 + b;
+    const y2 = m*x2 + b;
+
+    const result = document.getElementById('graphResult');
+    result.innerHTML = `
+      <strong>Current function:</strong> ${eq}<br/>
+      <strong>Point #1:</strong> (${x1}, ${formatNumber(y1)})<br/>
+      <strong>Point #2:</strong> (${x2}, ${formatNumber(y2)})<br/>
+      <span style="color:rgba(169,180,208,.95);">Slope <strong>m</strong> = rate of change; intercept <strong>b</strong> = where the line crosses y-axis.</span>
+    `;
+  }
+
+  // ----- Practice: Linear equation solver check -----
+  function setResult(el, ok, msg) {
+    el.classList.remove('ok','bad');
+    el.classList.add(ok ? 'ok' : 'bad');
+    el.innerHTML = msg;
+  }
+
+  document.getElementById('updateGraphBtn').addEventListener('click', updateGraph);
+  document.getElementById('preset1Btn').addEventListener('click', () => {
+    document.getElementById('mInput').value = 1;
+    document.getElementById('bInput').value = 0;
+    updateGraph();
+  });
+  document.getElementById('preset2Btn').addEventListener('click', () => {
+    document.getElementById('mInput').value = -2;
+    document.getElementById('bInput').value = 3;
+    updateGraph();
+  });
+  document.getElementById('preset3Btn').addEventListener('click', () => {
+    document.getElementById('mInput').value = 0;
+    document.getElementById('bInput').value = 2;
+    updateGraph();
+  });
+
+  // Equation practice: 2x+5=13 -> x=4
+  document.getElementById('checkEqBtn').addEventListener('click', () => {
+    const el = document.getElementById('eqResult');
+    const val = Number(document.getElementById('eqInput').value);
+
+    if (!isFinite(val)) {
+      setResult(el, false, `<strong>Try again.</strong> Enter a number for \(x\).`);
+      return;
+    }
+
+    const correct = 4;
+    if (Math.abs(val - correct) < 1e-9) {
+      setResult(el, true, `<strong>Correct!</strong> \(x=4\) makes \(2x+5=13\) true.`);
+    } else {
+      setResult(el, false, `<strong>Not quite.</strong> The correct answer is \(x=4\).`);
+    }
+  });
+
+  document.getElementById('showEqBtn').addEventListener('click', () => {
+    const steps = document.getElementById('eqSteps');
+    steps.style.display = 'block';
+    steps.innerHTML = `
+      <strong>Steps:</strong><br/>
+      1) \(2x + 5 = 13\)<br/>
+      2) Subtract 5: \(2x = 8\)<br/>
+      3) Divide by 2: \(x = 4\)
+    `;
+  });
+
+  // Function practice: y = -3x + 4 => m=-3, b=4
+  document.getElementById('checkFuncBtn').addEventListener('click', () => {
+    const el = document.getElementById('funcResult');
+    const m = Number(document.getElementById('slopeInput').value);
+    const b = Number(document.getElementById('interceptInput').value);
+
+    if (!isFinite(m) || !isFinite(b)) {
+      setResult(el, false, `<strong>Missing input.</strong> Enter both \(m\) and \(b\).`);
+      return;
+    }
+
+    const ok = (Math.abs(m - (-3)) < 1e-9) && (Math.abs(b - 4) < 1e-9);
+    if (ok) {
+      setResult(el, true, `<strong>Correct!</strong> For \(y=-3x+4\): slope \(m=-3\), intercept \(b=4\).`);
+    } else {
+      setResult(el, false, `<strong>Not quite.</strong> Correct values: \(m=-3\), \(b=4\).`);
+    }
+  });
+
+  document.getElementById('hintFuncBtn').addEventListener('click', () => {
+    const hint = document.getElementById('funcHint');
+    hint.style.display = 'block';
+    hint.innerHTML = `
+      <strong>Hint:</strong> In \(y = mx + b\), the coefficient of \(x\) is <strong>m</strong>,
+      and the constant term is <strong>b</strong>.
+      <br/><br/>Here, \(y=-3x+4\), so \(m=-3\) and \(b=4\).
+    `;
+  });
+
+  // Evaluate: y=2x-1 at x=5 => 9
+  document.getElementById('checkEvalBtn').addEventListener('click', () => {
+    const el = document.getElementById('evalResult');
+    const y = Number(document.getElementById('evalInput').value);
+    if (!isFinite(y)) {
+      setResult(el, false, `<strong>Try again.</strong> Enter a number for \(y\).`);
+      return;
+    }
+    const correct = 2*5 - 1; // 9
+    if (Math.abs(y - correct) < 1e-9) {
+      setResult(el, true, `<strong>Correct!</strong> \(y=9\).`);
+    } else {
+      setResult(el, false, `<strong>Not quite.</strong> Since \(y=2x-1\): \(y=2(5)-1=9\).`);
+    }
+  });
+
+  // Write equation: m=3, b=-2 => y=3x-2
+  function normalizeEquationInput(s){
+    return String(s).toLowerCase()
+      .replace(/\s+/g,'')
+      .replace(/−/g,'-')
+      .replace(/×/g,'*')
+      .replace(/\*/g,'x'); // tolerate accidental *
+  }
+
+  document.getElementById('checkFormBtn').addEventListener('click', () => {
+    const el = document.getElementById('formResult');
+    const raw = document.getElementById('formInput').value;
+    if (!raw || !raw.trim()) {
+      setResult(el, false, `<strong>Type an equation.</strong> Example: <code>y=3x-2</code>`);
+      return;
+    }
+
+    const normalized = normalizeEquationInput(raw);
+
+    // Accept a few equivalent common strings
+    const accepted = [
+      'y=3x-2',
+      'y=3x+(-2)',
+      'y=3x-2.0',
+      'y=3x-2.00',
+      'y=3x-2.1+1.1-?'
+    ];
+
+    // Instead of over-complicated parsing, enforce a simpler check:
+    // must start with y= and contain "3x" and contain "-2" (or "+-2").
+    const startsOk = normalized.startsWith('y=');
+    const has3x = normalized.includes('3x');
+    const hasMinus2 = normalized.includes('-2') || normalized.includes('+-2') || normalized.includes('+(-2)');
+
+    if (startsOk && has3x && hasMinus2) {
+      setResult(el, true, `<strong>Correct!</strong> One valid equation is \(y=3x-2\).`);
+    } else {
+      setResult(el, false, `<strong>Not quite.</strong> Try \(y=3x-2\). (Slope \(m=3\), intercept \(b=-2\)).`);
+    }
+  });
+
+  document.getElementById('resetPracticeBtn').addEventListener('click', () => {
+    // Graph keep current; reset practice inputs/results
+    document.getElementById('eqInput').value = '';
+    document.getElementById('slopeInput').value = '';
+    document.getElementById('interceptInput').value = '';
+    document.getElementById('evalInput').value = '';
+    document.getElementById('formInput').value = '';
+
+    document.getElementById('eqResult').innerHTML = '';
+    document.getElementById('funcResult').innerHTML = '';
+    document.getElementById('evalResult').innerHTML = '';
+    document.getElementById('formResult').innerHTML = '';
+
+    document.getElementById('eqSteps').style.display = 'none';
+    document.getElementById('funcHint').style.display = 'none';
+  });
+
+  // Redraw on resize
+  window.addEventListener('resize', () => {
+    // debounce-ish
+    clearTimeout(window.__resizeTimer);
+    window.__resizeTimer = setTimeout(updateGraph, 120);
+  });
+
+  // Initial render
+  updateGraph();
+</script>
+</body>
+</html>
